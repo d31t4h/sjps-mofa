@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>외교부 통합행정정보시스템 (비공식)</title>
+<style>
+:root{color-scheme:dark;--bg:#141414;--head:#202020;--tile:#1c1f24;--navy:#03071f;--navy2:#0b1430;--text:#e8eaed;--line:#4a4d52;--accent:#c5e6ff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Pretendard","Noto Sans KR",sans-serif;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer}
+.w{max-width:760px;margin:auto;padding:0 16px}
+.notice{background:#1b1e22;font-size:13px;padding:8px;text-align:center}
+header{background:var(--head);border-bottom:1px solid var(--line)}
+header .w,.mtop{display:flex;align-items:center;gap:8px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#bbb;margin-right:auto}
+.logo i{width:38px;height:38px;border-radius:50%;border:5px double #5d93c5}
+.ib{display:grid;justify-items:center;font-size:14px;font-weight:700}.ib b{font-size:28px;line-height:1;font-weight:400}
+#menu{position:fixed;inset:0;background:var(--head);z-index:5;display:flex;flex-direction:column}
+.mtop{justify-content:flex-end;padding:16px 24px;border-bottom:1px solid var(--line);font-size:24px}
+.mbody{flex:1;display:flex;min-height:0}
+.mleft{width:33%;background:#1b1d21;overflow:auto}
+.mleft button{display:block;width:100%;text-align:left;padding:18px;font-weight:700}
+.mleft .on{background:var(--head);color:var(--accent)}
+.mright{flex:1;padding:18px;overflow:auto}.mright h3{margin:0;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.mright a{display:flex;justify-content:space-between;padding:18px 0}
+main{padding-block:20px 48px;min-height:60vh}
+.card{border-radius:18px;background:var(--navy);overflow:hidden;margin-bottom:24px}
+.art{height:230px;background:radial-gradient(circle at 50% 120%,#2b4f8f,transparent 65%),repeating-linear-gradient(90deg,#2a2c33 0 60px,#23252b 60px 120px)}
+.pad{padding:22px}.pad h2{margin:4px 0 22px;font-size:28px}
+.btn{display:inline-block;background:#000;padding:14px 28px}
+.ctl{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:16px}
+.ctl button{width:48px;height:48px;border-radius:50%;background:#4a4a4a}
+.news{background:var(--navy2);padding:20px 16px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{padding:6px 12px;border-bottom:3px solid transparent}.tabs .on{font-weight:700;border-color:#4d7fd6}
+.item{background:var(--head);border-radius:16px;padding:16px;margin-top:14px;font-weight:700}
+.item span{display:table;background:#001590;border-radius:6px;padding:2px 12px;font-size:13px;font-weight:400;margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center;font-size:14px;margin-bottom:36px}
+.tiles i{display:grid;place-items:center;aspect-ratio:1;max-width:100px;margin:0 auto 10px;border-radius:18px;background:var(--tile)}
+svg{fill:none;stroke:#b9c2d0;stroke-width:1.6}
+.office{display:flex;align-items:flex-end;justify-content:space-between;background:linear-gradient(120deg,#1a1e27,#101445);padding:20px 16px 0;color:var(--accent);font-size:22px}
+.office p{padding-bottom:20px;margin:0}.office svg{width:40%;max-width:170px;fill:#3a4256;stroke:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#1a1e27;padding:18px 0;margin-bottom:28px}
+.grid a{display:flex;justify-content:space-between;gap:6px;background:var(--head);border-radius:10px;padding:18px 14px;margin-inline:4px}
+.grid a:nth-child(1){background:#3f0c00}.grid a:nth-child(2){background:#00185c}
+.banner{text-align:center;padding:30px 10px;background:linear-gradient(100deg,#30345c,#48294a);font-size:22px;font-weight:700}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;border-top:2px solid var(--accent);font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px 6px;text-align:center}th{background:var(--tile)}
+.org{text-align:center}.org div{background:var(--tile);border-radius:12px;padding:14px;margin-bottom:12px}.org .top{background:#00185c}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.cal div{min-height:64px;padding:4px;border-bottom:1px solid var(--line);font-size:13px}
+.cal small{display:block;font-size:11px;color:var(--accent);line-height:1.3}
+input{width:100%;background:var(--tile);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+footer{background:var(--head)}summary{padding:16px;border-top:1px solid var(--line);cursor:pointer}details a{display:block;padding:8px 32px}
+#up,#down{position:fixed;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:#4a4a4a}
+button.item,a.item{display:block;width:100%;text-align:left}
+.cal button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:64px;padding:4px;border-bottom:1px solid var(--line);font-size:13px}
+dialog{width:min(92%,480px);border:1px solid var(--line);border-radius:18px;background:var(--head);color:var(--text);padding:22px}
+dialog::backdrop{background:#0009}.big{font-size:52px;font-weight:700;line-height:1.3;margin:0}
+#up{bottom:76px}#up:has(+#down[hidden]){bottom:16px}
+@media (prefers-color-scheme:light){
+:root{color-scheme:light;--bg:#fff;--head:#fff;--tile:#f2f4f7;--navy:#eaf0fb;--navy2:#e3ebf8;--text:#1b2430;--line:#d5dae2;--accent:#0b4ea2}
+.notice,.mleft{background:#eef0f3}
+.logo{color:#333}
+.art{background:radial-gradient(circle at 50% 120%,#8fb0e6,transparent 65%),repeating-linear-gradient(90deg,#e6e8ee 0 60px,#dde0e7 60px 120px)}
+.btn{background:#0b2f66;color:#fff}
+.ctl button,#up,#down{background:#e1e4ea}
+.item span{color:#fff}
+svg{stroke:#39465a}
+.office{background:linear-gradient(120deg,#eef3fb,#d6e2f7)}
+.office svg{fill:#9aa8c2}
+.grid{background:#eef3fb}
+.grid a:nth-child(1){background:#fbe5de}
+.grid a:nth-child(2),.org .top{background:#dfe8ff}
+.banner{background:linear-gradient(100deg,#dfe2f8,#f3dfee)}
+}
+</style></head><body>
+<div class="notice">비공식 내부용 시스템 · 정부 공식 누리집이 아닙니다</div>
+<header><div class="w"><a class="logo" href="#home"><i></i>외교부</a>
+<a class="ib" href="#search"><b>⌕</b>통합검색</a><button class="ib" id="open"><b>≡</b>전체메뉴</button></div></header>
+<div id="menu" hidden><div class="mtop"><button id="close" aria-label="닫기">✕</button></div><div class="mbody"><div class="mleft" id="ml"></div><div class="mright" id="mr"></div></div></div>
+<main class="w">
+<section id="home">
+<div class="card"><div class="art"></div><div class="pad"><div id="sub"></div><h2 id="stitle"></h2><a class="btn" id="slink">자세히 보기</a>
+<div class="ctl"><span id="count"></span><button id="sp">‹</button><button id="sn">›</button><button id="pause">Ⅱ</button></div></div></div>
+<div class="card news"><div class="row"><h2>뉴스룸</h2><a href="#newsroom">더보기 ＋</a></div><div class="tabs" id="tabs"></div><div id="news"></div></div>
+<h2>주요업무</h2><div class="tiles" id="tiles"></div>
+<div class="office"><p><small>열린장관실</small><br>안녕하십니까.<br><b>외교부장관<br>○○○ 입니다.</b></p>
+<svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="20"/><path d="M10 100c0-58 80-58 80 0z"/></svg></div>
+<div class="grid" id="grid"></div><div class="banner">외교부 통합행정정보시스템</div>
+</section>
+<section id="overview"><h2>개요</h2><p>외교부의 조직, 일정, 인사 관리 정보를 한곳에서 확인하는 내부 행정 시스템입니다. 조직도, 월간일정표, 관리책임자 명단, 영구제명자 명단을 제공합니다.</p></section>
+<section id="org"><h2>조직도</h2><div class="org"><div class="top">장관</div><div><b>제1차관</b><br>기획조정실 · 인사기획관실 · 감사관실</div><div><b>제2차관</b><br>다자외교조정관실 · 국제경제국 · 재외동포영사실</div><div><b>대변인</b><br>공보담당관실 · 정책홍보담당관실</div></div></section>
+<section id="schedule"><h2>월간일정표</h2><div class="row"><button id="prev">‹ 이전 달</button><b id="month"></b><button id="next">다음 달 ›</button></div><div class="cal" id="cal"></div></section>
+<section id="managers"><h2>관리책임자 명단</h2><div class="scroll"><table><thead><tr><th>직책</th><th>성명</th><th>담당</th><th>임명일</th></tr></thead><tbody id="mgr"></tbody></table></div></section>
+<section id="banned"><h2>영구제명자 명단</h2><div class="scroll"><table><thead><tr><th>번호</th><th>성명</th><th>제명일</th><th>사유</th></tr></thead><tbody id="ban"></tbody></table></div></section>
+<section id="newsroom"><h2>뉴스룸</h2><div id="all"></div></section>
+<section id="search"><h2>통합검색</h2><input id="q" placeholder="검색어를 입력하세요"><div id="res"></div></section>
+</main>
+<footer><div class="w" style="padding:0">
+<details><summary>조직 바로가기 ＋</summary><a href="#org">조직도</a></details>
+<details><summary>일정 바로가기 ＋</summary><a href="#schedule">월간일정표</a></details>
+<details><summary>명단 바로가기 ＋</summary><a href="#managers">관리책임자</a><a href="#banned">영구제명자</a></details>
+<div class="pad"><div class="logo"><i></i>외교부</div><p>통합행정정보시스템 (비공식)<br>수록된 명단과 일정은 예시입니다.</p></div></div></footer>
+<dialog id="dlg"><div id="dbody"></div><button class="btn" onclick="this.closest('dialog').close()">닫기</button></dialog>
+<button id="up" aria-label="맨 위로">↑</button><button id="down" aria-label="맨 아래로">↓</button>
+<script>
+// ▼ 여기만 고치면 내용이 바뀝니다
+const managers=[["총괄책임자","예시 성명 1","시스템 총괄","2026-01-02"],["인사책임자","예시 성명 2","인사 관리","2026-03-02"],["감사책임자","예시 성명 3","감사 및 징계","2026-05-04"]];
+const banned=[["대상자 A","2026-08-14","내부 규정 중대 위반"],["대상자 B","2026-11-03","권한 남용"]];
+const events={"2026-12-07":"간부회의","2026-12-18":"정기 감사","2026-12-31":"종무식","2027-01-04":"시무식"};
+// 뉴스: [제목, 날짜, 본문]
+const news={"공지사항":[["통합행정정보시스템 이용 안내","2026-12-01","조직도, 일정, 명단은 전체메뉴에서 확인할 수 있습니다."],["2027년 시무식 개최","2026-12-28","2027년 1월 4일에 시무식을 개최합니다."]],
+"인사":[["관리책임자 명단 안내","2026-12-02","분야별 책임자는 관리책임자 명단을 확인해 주세요."]],
+"감사":[["2026년 12월 정기 감사","2026-12-11","12월 18일에 정기 감사를 실시합니다."]]};
+const slides=[["2026년 외교부 행정","통합행정정보시스템 개요","overview"],["이번 달 일정","월간일정표","schedule"],["조직 안내","외교부 조직도","org"]];
+// ▲
+const $=id=>document.getElementById(id);
+const pages=[["overview","개요","M5 4h14v16H5zM8 9h8M8 13h8"],["org","조직도","M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"],["schedule","월간일정표","M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"],["managers","관리책임자 명단","M8 8a4 4 0 108 0 4 4 0 10-8 0M4 21c0-9 16-9 16 0"],["banned","영구제명자 명단","M3 12a9 9 0 1018 0 9 9 0 10-18 0M6 6l12 12"]];
+$("tiles").innerHTML=pages.slice(1).map(p=>`<a href="#${p[0]}"><i><svg width="34" height="34" viewBox="0 0 24 24"><path d="${p[2]}"/></svg></i>${p[1]}</a>`).join("");
+$("grid").innerHTML=[...pages,["search","통합검색"]].map(p=>`<a href="#${p[0]}">${p[1]}<span>→</span></a>`).join("");
+
+function pick(i){
+  $("ml").innerHTML=pages.map((p,n)=>`<button class="${n==i?"on":""}" onclick="pick(${n})">${p[1]}</button>`).join("");
+  $("mr").innerHTML=`<h3>${pages[i][1]}</h3><a href="#${pages[i][0]}" onclick="$('menu').hidden=true">${pages[i][1]} 보기<span>›</span></a>`;
+}
+pick(0);$("open").onclick=()=>$("menu").hidden=false;$("close").onclick=()=>$("menu").hidden=true;
+
+let s=0,play=!matchMedia("(prefers-reduced-motion:reduce)").matches;
+function slide(n){s=(n+slides.length)%slides.length;const x=slides[s];$("sub").textContent=x[0];$("stitle").textContent=x[1];$("slink").href="#"+x[2];$("count").textContent=(s+1)+" / "+slides.length}
+$("sp").onclick=()=>slide(s-1);$("sn").onclick=()=>slide(s+1);
+$("pause").textContent=play?"Ⅱ":"▶";
+$("pause").onclick=()=>{play=!play;$("pause").textContent=play?"Ⅱ":"▶"};
+setInterval(()=>play&&slide(s+1),5000);slide(0);
+
+function tab(k){
+  $("tabs").innerHTML=Object.keys(news).map(t=>`<button class="${t==k?"on":""}" onclick="tab('${t}')">${t}</button>`).join("");
+  $("news").innerHTML=news[k].map((n,i)=>item(k,i)).join("");
+}
+function item(k,i){return `<button class="item" onclick="openNews('${k}',${i})"><span>${k}</span>${news[k][i][0]}</button>`}
+function show(h){$("dbody").innerHTML=h;$("dlg").showModal()}
+function openNews(k,i){const [t,d,b]=news[k][i];show(`<small>${k} · ${d}</small><h2>${t}</h2><p>${b}</p>`)}
+function openDay(k){const d=new Date(k+"T00:00");show(`<p>${d.getFullYear()}년 ${d.getMonth()+1}월</p><p class="big">${d.getDate()}일 (${"일월화수목금토"[d.getDay()]})</p><p>${events[k]||"등록된 일정이 없습니다."}</p>`)}
+tab("공지사항");
+$("all").innerHTML=Object.keys(news).map(k=>news[k].map((n,i)=>item(k,i)).join("")).join("");
+
+const row=a=>"<tr>"+a.map(v=>"<td>"+v+"</td>").join("")+"</tr>";
+$("mgr").innerHTML=managers.map(row).join("");
+$("ban").innerHTML=banned.map((b,i)=>row([i+1,...b])).join("");
+$("q").oninput=()=>{
+  const q=$("q").value.trim().toLowerCase();
+  const ev=Object.entries(events).find(e=>e.join(" ").toLowerCase().includes(q));
+  const docs=[["overview",$("overview").textContent],["org",$("org").textContent],
+    ["schedule","월간일정표 "+Object.entries(events).flat().join(" ")],
+    ["newsroom","뉴스룸 "+Object.entries(news).map(([k,v])=>k+" "+v.flat().join(" ")).join(" ")],
+    ["managers",$("managers").textContent],["banned",$("banned").textContent]];
+  const hit=q?docs.filter(d=>d[1].toLowerCase().includes(q)):[];
+  $("res").innerHTML=!q?"":!hit.length?"검색 결과가 없습니다.":`<p>검색 결과 ${hit.length}개 페이지</p>`+hit.map(([id,t])=>{
+    const i=t.toLowerCase().indexOf(q),name=id=="newsroom"?"뉴스룸":pages.find(p=>p[0]==id)[1];
+    const jump=id=="schedule"&&ev?`onclick="jump('${ev[0]}')"`:"";
+    return `<a class="item" href="#${id}" ${jump}><span>${name}</span>…${t.slice(Math.max(0,i-15),i+q.length+25)}…</a>`;
+  }).join("");
+};
+function jump(k){cur=new Date(k.slice(0,7)+"-01T00:00");drawCal()}
+
+let cur=new Date();cur.setDate(1);
+function drawCal(){
+  const y=cur.getFullYear(),m=cur.getMonth();$("month").textContent=y+"년 "+(m+1)+"월";
+  let h=[..."일월화수목금토"].map(d=>"<b>"+d+"</b>").join("")+"<div></div>".repeat(cur.getDay());
+  for(let d=1;d<=new Date(y,m+1,0).getDate();d++){
+    const k=y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    h+=`<button onclick="openDay('${k}')">${d}`+(events[k]?"<small>"+events[k]+"</small>":"")+"</button>";
+  }
+  $("cal").innerHTML=h;
+}
+$("prev").onclick=()=>{cur.setMonth(cur.getMonth()-1);drawCal()};
+$("next").onclick=()=>{cur.setMonth(cur.getMonth()+1);drawCal()};
+drawCal();
+
+function route(){
+  const h=location.hash.slice(1),id=[...pages.map(p=>p[0]),"search","newsroom"].includes(h)?h:"home";
+  document.querySelectorAll("section").forEach(x=>x.hidden=x.id!==id);
+  $("menu").hidden=true;$("dlg").close();scrollTo(0,0);
+}
+$("up").onclick=()=>scrollTo({top:0,behavior:"smooth"});
+addEventListener("hashchange",route);route();
+
+function arrows(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $("up").hidden=scrollY<=5;
+  $("down").hidden=scrollY>=max-5;
+}
+$("down").onclick=()=>scrollTo({top:document.documentElement.scrollHeight,behavior:"smooth"});
+addEventListener("scroll",arrows,{passive:true});addEventListener("resize",arrows);
+new ResizeObserver(arrows).observe(document.body);arrows();
+</script></body></html>
