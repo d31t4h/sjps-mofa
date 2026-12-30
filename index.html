@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>외교부 통합행정정보시스템 (비공식)</title>
+<title>외교부 통합행정정보시스템</title>
 <style>
 :root{color-scheme:dark;--bg:#141414;--head:#202020;--tile:#1c1f24;--navy:#03071f;--navy2:#0b1430;--text:#e8eaed;--line:#4a4d52;--accent:#c5e6ff}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -73,7 +73,7 @@ svg{stroke:#39465a}
 .banner{background:linear-gradient(100deg,#dfe2f8,#f3dfee)}
 }
 </style></head><body>
-<div class="notice">비공식 내부용 시스템 · 정부 공식 누리집이 아닙니다</div>
+<div class="notice">정부 공식 누리집이 아닙니다</div>
 <header><div class="w"><a class="logo" href="#home"><i></i>외교부</a>
 <a class="ib" href="#search"><b>⌕</b>통합검색</a><button class="ib" id="open"><b>≡</b>전체메뉴</button></div></header>
 <div id="menu" hidden><div class="mtop"><button id="close" aria-label="닫기">✕</button></div><div class="mbody"><div class="mleft" id="ml"></div><div class="mright" id="mr"></div></div></div>
@@ -104,13 +104,11 @@ svg{stroke:#39465a}
 <button id="up" aria-label="맨 위로">↑</button><button id="down" aria-label="맨 아래로">↓</button>
 <script>
 // ▼ 여기만 고치면 내용이 바뀝니다
-const managers=[["총괄책임자","예시 성명 1","시스템 총괄","2026-01-02"],["인사책임자","예시 성명 2","인사 관리","2026-03-02"],["감사책임자","예시 성명 3","감사 및 징계","2026-05-04"]];
+const managers=[["국무총리","De1Ta_H","사이트 관리","2026-12-30"],["외교부 장관","djwo2991","내용 관리","2026-12-30"]];
 const banned=[["대상자 A","2026-08-14","내부 규정 중대 위반"],["대상자 B","2026-11-03","권한 남용"]];
-const events={"2026-12-07":"간부회의","2026-12-18":"정기 감사","2026-12-31":"종무식","2027-01-04":"시무식"};
+const events={"2027-01-01":"신정"};
 // 뉴스: [제목, 날짜, 본문]
-const news={"공지사항":[["통합행정정보시스템 이용 안내","2026-12-01","조직도, 일정, 명단은 전체메뉴에서 확인할 수 있습니다."],["2027년 시무식 개최","2026-12-28","2027년 1월 4일에 시무식을 개최합니다."]],
-"인사":[["관리책임자 명단 안내","2026-12-02","분야별 책임자는 관리책임자 명단을 확인해 주세요."]],
-"감사":[["2026년 12월 정기 감사","2026-12-11","12월 18일에 정기 감사를 실시합니다."]]};
+const news={"공지사항":[["통합행정정보시스템 이용 안내","2026-12-30","통합행정정보시스템이 2027년 01월 XX일부로 게시되었습니다. 조직도, 일정, 명단은 전체메뉴에서 확인할 수 있습니다."]]};
 const slides=[["2026년 외교부 행정","통합행정정보시스템 개요","overview"],["이번 달 일정","월간일정표","schedule"],["조직 안내","외교부 조직도","org"]];
 // ▲
 const $=id=>document.getElementById(id);
