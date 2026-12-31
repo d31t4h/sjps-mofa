@@ -92,7 +92,7 @@ svg{stroke:#39465a}
 #home>h2{grid-area:2/1/3/5;font-size:32px}
 #home>.tiles{grid-area:3/1/5/5;grid-template-columns:repeat(3,1fr);row-gap:32px}
 
-/* 사령관실 */
+/* 장관실 */
 #home>.office{grid-area:2/5/4/13;align-self:stretch;border-radius:240px 0 0 0;padding:50px 60px 0 110px;font-size:34px}
 #home .office svg{max-width:240px;width:35%}
 #home>.grid{grid-area:4/5/5/13;background:none;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;grid-auto-flow:column;padding:20px 40px}
@@ -100,6 +100,18 @@ svg{stroke:#39465a}
 #home>.grid a:nth-child(2){background:#3670b3;color:#fff}
 
 #home>.banner{grid-area:5/1/6/13}
+}
+footer{border-block:1px solid var(--line)}
+footer details{border-bottom:1px solid var(--line)}
+footer summary{display:flex;justify-content:space-between;border:0;padding:20px 24px}
+footer summary::after{content:"＋"}
+footer details[open] summary::after{content:"－"}
+footer details a,footer .pad{padding-inline:24px}
+@media (min-width:900px){
+footer>.w{display:grid;grid-template-columns:repeat(3,1fr)}
+footer details{border-left:1px solid var(--line);border-bottom:0}
+footer details:nth-of-type(3){border-right:1px solid var(--line)}
+footer .pad{grid-column:1/-1;border-top:1px solid var(--line)}
 }
 </style></head><body>
 <div class="notice">대한민국 정부 공식 누리집이 아닙니다</div>
@@ -114,7 +126,7 @@ svg{stroke:#39465a}
 <h2>주요업무</h2><div class="tiles" id="tiles"></div>
 <div class="office"><p><small>열린장관실</small><br>안녕하십니까.<br><b>외교부장관<br>bluesky7874 입니다.</b></p>
 <svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="20"/><path d="M10 100c0-58 80-58 80 0z"/></svg></div>
-<div class="grid" id="grid"></div><div class="banner">외교부 통합행정정보시스템</div>
+<div class="grid" id="grid"></div>
 </section>
 <section id="overview"><h2>개요</h2><p>외교부의 조직, 일정, 인사 관리 정보를 한곳에서 확인하는 내부 행정 시스템입니다. 조직도, 월간일정표, 관리책임자 명단, 영구제명자 명단을 제공합니다.</p></section>
 <section id="org"><h2>조직도</h2><div class="org"><div class="top">장관</div><div><b>제1차관</b><br>대사 · 공사 · 서기관</div><div><b>외교전략정보본부장</b><br>국제사이버협력대사 · 외교정보기획국</div><div><b>비서실장</b><br>비서관</div></div></section>
@@ -125,9 +137,9 @@ svg{stroke:#39465a}
 <section id="search"><h2>통합검색</h2><input id="q" placeholder="검색어를 입력하세요"><div id="res"></div></section>
 </main>
 <footer><div class="w" style="padding:0">
-<details><summary>조직 바로가기 ＋</summary><a href="#org">조직도</a></details>
-<details><summary>일정 바로가기 ＋</summary><a href="#schedule">월간일정표</a></details>
-<details><summary>명단 바로가기 ＋</summary><a href="#managers">관리책임자</a><a href="#banned">영구제명자</a></details>
+<details><summary>조직 바로가기 </summary><a href="#org">조직도</a></details>
+<details><summary>일정 바로가기 </summary><a href="#schedule">월간일정표</a></details>
+<details><summary>명단 바로가기 </summary><a href="#managers">관리책임자</a><a href="#banned">영구제명자</a></details>
 <div class="pad"><div class="logo"><img src="logo.png" alt="로고" width="38" height="38">외교부</div><p>통합행정정보시스템 <br>Special thanks to @Claude.</p></div></div></footer>
 <dialog id="dlg"><div id="dbody"></div><button class="btn" onclick="this.closest('dialog').close()">닫기</button></dialog>
 <button id="up" aria-label="맨 위로">↑</button><button id="down" aria-label="맨 아래로">↓</button>
@@ -142,7 +154,7 @@ const slides=[["2027년 외교부 행정","통합행정정보시스템 개요","
 // ▲
 const $=id=>document.getElementById(id);
 const pages=[["overview","개요","M5 4h14v16H5zM8 9h8M8 13h8"],["org","조직도","M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"],["schedule","월간일정표","M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"],["managers","관리책임자 명단","M8 8a4 4 0 108 0 4 4 0 10-8 0M4 21c0-9 16-9 16 0"],["banned","영구제명자 명단","M3 12a9 9 0 1018 0 9 9 0 10-18 0M6 6l12 12"]];
-$("tiles").innerHTML=pages.slice(1).map(p=>`<a href="#${p[0]}"><i><svg width="34" height="34" viewBox="0 0 24 24"><path d="${p[2]}"/></svg></i>${p[1]}</a>`).join("");
+$("tiles").innerHTML=[...pages,["search","통합검색","M4 10a6 6 0 1012 0 6 6 0 10-12 0M15 15l5 5"]].map(p=>`<a href="#${p[0]}"><i><svg width="34" height="34" viewBox="0 0 24 24"><path d="${p[2]}"/></svg></i>${p[1]}</a>`).join("");
 $("grid").innerHTML=[...pages,["search","통합검색"]].map(p=>`<a href="#${p[0]}">${p[1]}<span>→</span></a>`).join("");
 
 function pick(i){
