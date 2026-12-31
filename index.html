@@ -12,7 +12,6 @@ button,input{font:inherit;color:inherit}button{background:none;border:0;cursor:p
 header{background:var(--head);border-bottom:1px solid var(--line)}
 header .w,.mtop{display:flex;align-items:center;gap:8px;padding-block:12px}
 .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:#bbb;margin-right:auto}
-.logo i{width:38px;height:38px;border-radius:50%;border:5px double #5d93c5}
 .ib{display:grid;justify-items:center;font-size:14px;font-weight:700}.ib b{font-size:28px;line-height:1;font-weight:400}
 #menu{position:fixed;inset:0;background:var(--head);z-index:5;display:flex;flex-direction:column}
 .mtop{justify-content:flex-end;padding:16px 24px;border-bottom:1px solid var(--line);font-size:24px}
@@ -74,7 +73,7 @@ svg{stroke:#39465a}
 }
 </style></head><body>
 <div class="notice">대한민국 정부 공식 누리집이 아닙니다</div>
-<header><div class="w"><a class="logo" href="#home"><i></i>외교부</a>
+<header><div class="w"><a class="logo" href="#home"><img src="logo.png" alt="로고" width="38" height="38">외교부</a>
 <a class="ib" href="#search"><b>⌕</b>통합검색</a><button class="ib" id="open"><b>≡</b>전체메뉴</button></div></header>
 <div id="menu" hidden><div class="mtop"><button id="close" aria-label="닫기">✕</button></div><div class="mbody"><div class="mleft" id="ml"></div><div class="mright" id="mr"></div></div></div>
 <main class="w">
@@ -99,7 +98,7 @@ svg{stroke:#39465a}
 <details><summary>조직 바로가기 ＋</summary><a href="#org">조직도</a></details>
 <details><summary>일정 바로가기 ＋</summary><a href="#schedule">월간일정표</a></details>
 <details><summary>명단 바로가기 ＋</summary><a href="#managers">관리책임자</a><a href="#banned">영구제명자</a></details>
-<div class="pad"><div class="logo"><i></i>외교부</div><p>통합행정정보시스템 (비공식)<br>수록된 명단과 일정은 예시입니다.</p></div></div></footer>
+<div class="pad"><div class="logo"><img src="logo.png" alt="로고" width="38" height="38">외교부</div><p>통합행정정보시스템 (비공식)<br>수록된 명단과 일정은 예시입니다.</p></div></div></footer>
 <dialog id="dlg"><div id="dbody"></div><button class="btn" onclick="this.closest('dialog').close()">닫기</button></dialog>
 <button id="up" aria-label="맨 위로">↑</button><button id="down" aria-label="맨 아래로">↓</button>
 <script>
